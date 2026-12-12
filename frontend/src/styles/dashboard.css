@@ -1,0 +1,94 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+.app-main {
+  flex: 1;
+  max-width: 1680px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+}
+
+/* Three-column layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 268px minmax(360px, 1fr) minmax(470px, 1.24fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Left: fixed/sticky unified lab-notebook panel */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+
+/* Center: stationary chatbot */
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 76px;
+}
+
+/* Right: diagram & inspection details */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subpages */
+.page-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.page-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 1320px) {
+  .app-main {
+    padding: 16px 16px 24px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 248px minmax(320px, 1fr) minmax(420px, 1.18fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .left-panel,
+  .center-panel {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+  .page-grid-2,
+  .page-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
